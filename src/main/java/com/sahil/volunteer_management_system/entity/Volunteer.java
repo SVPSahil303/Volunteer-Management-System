@@ -25,6 +25,11 @@ public class Volunteer {
     private String skills;
 
     private String status;
+ 
+    
+
+    public Volunteer() {
+    }
 
     public Volunteer(long id, String name, String email, String phone, String city, String skills, String status) {
         this.id = id;
