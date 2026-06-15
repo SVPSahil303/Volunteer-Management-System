@@ -35,4 +35,8 @@ public class VolunteerService {
     public List<Volunteer> searchVolunteer(String Name){
         return volunteerRepository.findByNameContainingIgnoreCase(Name);
     }
+
+    public long getActiveVolunteers() {
+        return volunteerRepository.countByStatus("ACTIVE");
+    }
 }

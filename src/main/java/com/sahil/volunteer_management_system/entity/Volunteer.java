@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "volunteers")
@@ -14,14 +16,20 @@ public class Volunteer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     
+    @NotBlank(message = "Name is required")
     private String name;
 
+    @Email(message = "Enter valid email")
+    @NotBlank(message = "Email is required")
     private String email;
 
+    @NotBlank(message = "Phone is required")
     private String phone;
 
+    @NotBlank(message = "City is required")
     private String city;
 
+    @NotBlank(message = "Skills are required")
     private String skills;
 
     private String status;
@@ -97,5 +105,4 @@ public class Volunteer {
         this.status = status;
     }
 
-    
 }

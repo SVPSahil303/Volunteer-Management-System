@@ -2,6 +2,7 @@ package com.sahil.volunteer_management_system.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.sahil.volunteer_management_system.entity.Volunteer;
 import com.sahil.volunteer_management_system.service.VolunteerService;
+
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/volunteers")
@@ -42,7 +45,11 @@ public class VolunteerController {
     }
 
     @PostMapping("/save")
-    public String saveVolunteer(@ModelAttribute Volunteer volunteer){
+    public String saveVolunteer(@Valid @ModelAttribute Volunteer volunteer, BindingResult result){
+        
+        if(result.hasErrors()){
+            return "add-volunteer";
+        }
         volunteerService.saveVolunteer(volunteer);
 
         return "redirect:/volunteers";

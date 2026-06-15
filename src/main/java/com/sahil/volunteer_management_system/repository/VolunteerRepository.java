@@ -14,4 +14,6 @@ public interface VolunteerRepository extends JpaRepository<Volunteer,Long> {
 
     List<Volunteer> findBySkillsContainingIgnoreCase(String skills);
 
+    long countByStatus(String status);
+
 }

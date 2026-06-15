@@ -11,19 +11,22 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-dark bg-dark">
-
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
-
-            <a class="navbar-brand"
-            href="/">
-
+            <a class="navbar-brand" href="/">
                 Volunteer Management System
-
             </a>
 
-        </div>
+            <div>
+                <a class="btn btn-outline-light me-2" href="/volunteers">
+                    Volunteers
+                </a>
 
+                <a class="btn btn-outline-light" href="/events">
+                    Events
+                </a>
+            </div>
+        </div>
     </nav>
 
 <div class="container mt-5">
@@ -41,6 +44,11 @@
             <input type="text"
                    th:field="*{name}"
                    class="form-control">
+            
+            <div class="text-danger"
+                th:if="${#fields.hasErrors('name')}"
+                th:errors="*{name}">
+            </div>
 
         </div>
 
@@ -51,6 +59,11 @@
             <input type="email"
                    th:field="*{email}"
                    class="form-control">
+            
+            <div class="text-danger"
+                th:if="${#fields.hasErrors('email')}"
+                th:errors="*{email}">
+            </div>
 
         </div>
 
@@ -61,6 +74,11 @@
             <input type="text"
                    th:field="*{phone}"
                    class="form-control">
+            
+            <div class="text-danger"
+                th:if="${#fields.hasErrors('phone')}"
+                th:errors="*{phone}">
+            </div>
 
         </div>
 
@@ -72,6 +90,11 @@
                    th:field="*{city}"
                    class="form-control">
 
+            <div class="text-danger"
+                th:if="${#fields.hasErrors('city')}"
+                th:errors="*{city}">
+            </div>
+
         </div>
 
         <div class="mb-3">
@@ -81,6 +104,11 @@
             <input type="text"
                    th:field="*{skills}"
                    class="form-control">
+
+            <div class="text-danger"
+                th:if="${#fields.hasErrors('skills')}"
+                th:errors="*{skills}">
+            </div>
 
         </div>
 
@@ -113,6 +141,14 @@
     </form>
 
 </div>
+
+<footer class="bg-dark text-white text-center p-3 mt-5">
+
+    Volunteer Management System
+
+    | Developed by Sahil Patil
+
+</footer>
 
 </body>
 </html>
