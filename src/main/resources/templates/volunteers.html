@@ -11,6 +11,21 @@
 
 <body>
 
+    <nav class="navbar navbar-dark bg-dark">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand"
+            href="/">
+
+                Volunteer Management System
+
+            </a>
+
+        </div>
+
+    </nav>
+
 <div class="container mt-5">
 
     <h2>Volunteer List</h2>
@@ -42,6 +57,8 @@
 
             <th>Status</th>
 
+            <th>Actions</th>
+
         </tr>
 
         </thead>
@@ -64,11 +81,43 @@
 
             <td th:text="${v.status}"></td>
 
+            <td>
+                <a th:href="@{/volunteers/edit/{id}(id=${v.id})}" class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a th:href="@{/volunteers/delete/{id}(id=${v.id})}" class="btn btn-danger btn-sm">
+                    Delete
+                </a>
+            </td>
         </tr>
 
         </tbody>
 
     </table>
+
+    <form action="/volunteers/search"
+        method="get"
+        class="row mb-3">
+
+        <div class="col-md-4">
+
+            <input type="text"
+                name="keyword"
+                class="form-control"
+                placeholder="Search Volunteer">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary">
+                Search
+            </button>
+
+        </div>
+
+    </form>
 
 </div>
 

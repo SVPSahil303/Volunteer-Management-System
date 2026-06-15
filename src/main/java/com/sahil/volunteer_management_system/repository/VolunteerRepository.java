@@ -10,4 +10,8 @@ public interface VolunteerRepository extends JpaRepository<Volunteer,Long> {
     
     List<Volunteer> findByNameContainingIgnoreCase(String name);
 
+    List<Volunteer> findByCityContainingIgnoreCase(String city);
+
+    List<Volunteer> findBySkillsContainingIgnoreCase(String skills);
+
 }
