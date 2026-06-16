@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.sahil.volunteer_management_system.entity.Volunteer;
 import com.sahil.volunteer_management_system.entity.VolunteerEvent;
 
 @Service
@@ -12,13 +13,19 @@ public class CertificateService {
 
     private final VolunteerEventService volunteerEventService;
     private final PdfCertificateService pdfCertificateService;
+    private final VolunteerService volunteerService;
+    private final EmailService emailService;
 
     public CertificateService(
             VolunteerEventService volunteerEventService,
-            PdfCertificateService pdfCertificateService) {
+            PdfCertificateService pdfCertificateService,
+            VolunteerService volunteerService,
+            EmailService emailService) {
 
         this.volunteerEventService = volunteerEventService;
         this.pdfCertificateService = pdfCertificateService;
+        this.volunteerService = volunteerService;
+        this.emailService = emailService;
     }
 
     public boolean isEligible(Long volunteerId) {
@@ -72,10 +79,22 @@ public class CertificateService {
                         + String.format("%04d",
                         volunteerId);
 
-        return pdfCertificateService
+        String pdfPath =
+        pdfCertificateService
                 .generateCertificate(
                         volunteerName,
                         attendanceCount,
                         certificateNumber);
+
+        Volunteer volunteer =
+                volunteerService
+                        .getVolunteerById(volunteerId);
+
+        emailService.sendCertificate(
+                volunteer.getEmail(),
+                volunteer.getName(),
+                pdfPath);
+
+        return pdfPath;
     }
 }
