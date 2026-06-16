@@ -27,4 +27,8 @@ public class EventService {
     public void deleteEvent(long id){
         eventRepository.deleteById(id);
     }
+
+    public Event getEventById(Long id) {
+       return eventRepository.findById(id).orElse(null);
+    }
 }
