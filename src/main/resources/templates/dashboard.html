@@ -26,7 +26,18 @@
                 <a class="btn btn-outline-light" href="/events">
                     Events
                 </a>
+
+                
             </div>
+            <form th:action="@{/logout}" method="post">
+
+                    <button class="btn btn-danger">
+
+                        Logout
+
+                    </button>
+
+                </form>
         </div>
     </nav>
 
@@ -35,7 +46,14 @@
     <h2 class="mb-4">
         Dashboard
     </h2>
+    <h5>
 
+        Welcome,
+
+        <span th:text="${username}">
+        </span>
+
+    </h5>
     <div class="row">
 
         <div class="col-md-4">

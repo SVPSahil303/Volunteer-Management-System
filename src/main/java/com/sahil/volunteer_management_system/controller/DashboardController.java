@@ -2,6 +2,8 @@ package com.sahil.volunteer_management_system.controller;
 
 import com.sahil.volunteer_management_system.service.EventService;
 import com.sahil.volunteer_management_system.service.VolunteerService;
+
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,7 +23,7 @@ public class DashboardController {
     }
 
     @GetMapping("/")
-    public String dashboard(Model model) {
+    public String dashboard(Model model,Authentication authentication) {
 
         model.addAttribute(
                 "totalVolunteers",
@@ -34,6 +36,10 @@ public class DashboardController {
         model.addAttribute(
                 "activeVolunteers",
                 volunteerService.getActiveVolunteers());
+
+        model.addAttribute(
+                "username",
+                authentication.getName());
 
         return "dashboard";
     }
