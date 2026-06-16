@@ -1,6 +1,8 @@
 package com.sahil.volunteer_management_system.controller;
 
 import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.sahil.volunteer_management_system.entity.Event;
 import com.sahil.volunteer_management_system.entity.Volunteer;
 import com.sahil.volunteer_management_system.entity.VolunteerEvent;
+import com.sahil.volunteer_management_system.service.CertificateService;
 import com.sahil.volunteer_management_system.service.EventService;
 import com.sahil.volunteer_management_system.service.VolunteerEventService;
 import com.sahil.volunteer_management_system.service.VolunteerService;
@@ -24,34 +27,57 @@ public class AssignmentController {
     private final VolunteerService volunteerService;
     private final EventService eventService;
     private final VolunteerEventService volunteerEventService;
+    private final CertificateService certificateService;
 
     public AssignmentController(
             VolunteerService volunteerService,
             EventService eventService,
-            VolunteerEventService volunteerEventService) {
+            VolunteerEventService volunteerEventService,
+            CertificateService certificateService) {
 
         this.volunteerService = volunteerService;
         this.eventService = eventService;
-        this.volunteerEventService =
-                volunteerEventService;
+        this.volunteerEventService =volunteerEventService;
+        this.certificateService=certificateService;
     }
 
     @GetMapping
-    public String showAssignments(
-            Model model) {
+    public String showAssignments(Model model) {
 
-        model.addAttribute(
-                "volunteers",
+        model.addAttribute("volunteers",
                 volunteerService.getAllVolunteers());
 
-        model.addAttribute(
-                "events",
+        model.addAttribute("events",
                 eventService.getAllEvents());
 
+        model.addAttribute("assignments",
+                volunteerEventService.getAllAssignments());
+
+        Map<Long, Boolean> eligibilityMap = new HashMap<>();
+        Map<Long, Long> attendanceMap = new HashMap<>();
+
+        for (Volunteer volunteer :
+                volunteerService.getAllVolunteers()) {
+
+            eligibilityMap.put(
+                    volunteer.getId(),
+                    certificateService.isEligible(
+                            volunteer.getId()));
+
+            attendanceMap.put(
+                    volunteer.getId(),
+                    volunteerEventService
+                            .getAttendanceCount(
+                                    volunteer.getId()));
+        }
+
         model.addAttribute(
-                "assignments",
-                volunteerEventService
-                        .getAllAssignments());
+                "eligibilityMap",
+                eligibilityMap);
+
+        model.addAttribute(
+                "attendanceMap",
+                attendanceMap);
 
         model.addAttribute(
                 "assignment",

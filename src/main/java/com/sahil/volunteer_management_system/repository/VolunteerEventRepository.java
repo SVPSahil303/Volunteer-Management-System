@@ -9,4 +9,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface VolunteerEventRepository extends JpaRepository<VolunteerEvent, Long> {
 
     List<VolunteerEvent> findByAttendanceStatus(String status);
+
+    List<VolunteerEvent> findByVolunteerId(Long volunteerId);
 }

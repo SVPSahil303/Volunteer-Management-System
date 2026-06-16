@@ -155,54 +155,144 @@
 
             <thead>
 
-            <tr>
+                <tr>
 
-                <th>ID</th>
+                    <th>ID</th>
 
-                <th>Volunteer</th>
+                    <th>Volunteer</th>
 
-                <th>Event</th>
+                    <th>Event</th>
 
-                <th>Assigned Date</th>
+                    <th>Assigned Date</th>
 
-                <th>Attendance</th>
+                    <th>Attendance</th>
 
-                <th>Action</th>
+                    <th>Action</th>
 
-            </tr>
+                    <th>Present Count</th>
+
+                    <th>Eligibility</th>
+
+                    <th>Certificate</th>
+
+                </tr>
 
             </thead>
 
             <tbody>
 
-            <tr th:each="assignment : ${assignments}">
+                <tr th:each="assignment : ${assignments}">
 
-                <td th:text="${assignment.id}">
-                </td>
+                    <td th:text="${assignment.id}">
+                    </td>
 
-                <td th:text="${assignment.volunteer.name}">
-                </td>
+                    <td th:text="${assignment.volunteer.name}">
+                    </td>
 
-                <td th:text="${assignment.event.eventName}">
-                </td>
+                    <td th:text="${assignment.event.eventName}">
+                    </td>
 
-                <td th:text="${assignment.assignedDate}">
-                </td>
+                    <td th:text="${assignment.assignedDate}">
+                    </td>
 
-                <td>
-                    <span  th:text="${assignment.attendanceStatus}"></span>
-                </td>
-                <td>
-                    <a class="btn btn-success btn-sm"
-                    th:href="@{/assignments/attendance/{id}/{status}(id=${assignment.id},status='PRESENT')}">
-                        Present
-                    </a>
-                    <a class="btn btn-danger btn-sm"
-                    th:href="@{/assignments/attendance/{id}/{status}(id=${assignment.id},status='ABSENT')}">
-                        Absent
-                    </a>
-                </td>
-            </tr>
+                    <td>
+
+                        <span th:text="${assignment.attendanceStatus}">
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <a class="btn btn-success btn-sm"
+
+                        th:href="@{/assignments/attendance/{id}/{status}
+                        (id=${assignment.id},
+                        status='PRESENT')}">
+
+                            Present
+
+                        </a>
+
+                        <a class="btn btn-danger btn-sm"
+
+                        th:href="@{/assignments/attendance/{id}/{status}
+                        (id=${assignment.id},
+                        status='ABSENT')}">
+
+                            Absent
+
+                        </a>
+
+                    </td>
+
+                    <!-- Present Count -->
+
+                    <td>
+
+                        <span class="badge bg-info"
+
+                            th:text="${attendanceMap[
+                            assignment.volunteer.id]}">
+
+                        </span>
+
+                    </td>
+
+                    <!-- Eligibility -->
+
+                    <td>
+
+                        <span class="badge bg-success"
+
+                            th:if="${eligibilityMap[
+                            assignment.volunteer.id]}">
+
+                            Eligible
+
+                        </span>
+
+                        <span class="badge bg-secondary"
+
+                            th:unless="${eligibilityMap[
+                            assignment.volunteer.id]}">
+
+                            Not Eligible
+
+                        </span>
+
+                    </td>
+
+                    <!-- Certificate -->
+
+                    <td>
+
+                        <a class="btn btn-primary btn-sm"
+
+                        th:if="${eligibilityMap[
+                        assignment.volunteer.id]}"
+
+                        th:href="@{/certificate/generate/{id}
+                        (id=${assignment.volunteer.id})}">
+
+                            Generate PDF
+
+                        </a>
+
+                        <button class="btn btn-secondary btn-sm"
+
+                                th:unless="${eligibilityMap[
+                                assignment.volunteer.id]}"
+
+                                disabled>
+
+                            Locked
+
+                        </button>
+
+                    </td>
+
+                </tr>
 
             </tbody>
 

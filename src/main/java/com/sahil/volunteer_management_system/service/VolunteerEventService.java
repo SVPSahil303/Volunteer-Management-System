@@ -36,4 +36,11 @@ public class VolunteerEventService {
             .findById(id)
             .orElseThrow();
     }
+
+    public long getAttendanceCount(Long volunteerId) {
+        return volunteerEventRepository.findByVolunteerId(volunteerId)
+                .stream()
+                .filter(a ->"PRESENT".equals(a.getAttendanceStatus()))
+                .count();
+    }
 }
