@@ -10,4 +10,4 @@ public class VolunteerManagementSystemApplication {
 		SpringApplication.run(VolunteerManagementSystemApplication.class, args);
 	}
 
-}
+}	

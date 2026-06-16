@@ -2,6 +2,8 @@ package com.sahil.volunteer_management_system.service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.sahil.volunteer_management_system.entity.Volunteer;
@@ -48,5 +50,9 @@ public class VolunteerService {
 
     public long getActiveVolunteers() {
         return volunteerRepository.countByStatus("ACTIVE");
+    }
+
+    public Page<Volunteer> getVolunteersPages(int pageNo){
+        return volunteerRepository.findAll(PageRequest.of(pageNo,5));
     }
 }

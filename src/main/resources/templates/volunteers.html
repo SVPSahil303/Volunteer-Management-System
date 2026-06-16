@@ -39,6 +39,49 @@
         Add Volunteer
 
     </a>
+    <nav>
+
+        <ul class="pagination">
+
+            <li class="page-item"
+                th:if="${volunteerPage.hasPrevious()}">
+
+                <a class="page-link"
+                th:href="@{/volunteers(page=${volunteerPage.number-1})}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(
+                        0,
+                        volunteerPage.totalPages-1)}">
+
+                <a class="page-link"
+                th:href="@{/volunteers(page=${i})}"
+                th:text="${i+1}">
+                </a>
+
+            </li>
+
+            <li class="page-item"
+                th:if="${volunteerPage.hasNext()}">
+
+                <a class="page-link"
+                th:href="@{/volunteers(page=${volunteerPage.number+1})}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
 
     <table class="table table-bordered">
 

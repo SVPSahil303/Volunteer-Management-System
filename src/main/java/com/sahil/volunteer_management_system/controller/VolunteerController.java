@@ -2,6 +2,7 @@ package com.sahil.volunteer_management_system.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,12 +29,10 @@ public class VolunteerController {
     }
 
     @GetMapping
-    public String getAllVolunteers(Model model){
-        model.addAttribute(
-            "volunteers", 
-            volunteerService.getAllVolunteers()
-        );
-        
+    public String getAllVolunteers(@RequestParam(defaultValue = "0") int page,Model model){
+        Page<Volunteer> volunteersPage=volunteerService.getVolunteersPages(page);
+        model.addAttribute("volunteerPage",volunteersPage);
+        model.addAttribute("volunteers", volunteersPage.getContent());
         return "volunteers";
     }
 
