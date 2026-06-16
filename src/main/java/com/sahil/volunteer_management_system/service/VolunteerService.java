@@ -32,8 +32,18 @@ public class VolunteerService {
         volunteerRepository.deleteById(id);
     }
 
-    public List<Volunteer> searchVolunteer(String Name){
+    public List<Volunteer> searchByName(String Name){
         return volunteerRepository.findByNameContainingIgnoreCase(Name);
+    }
+
+    public List<Volunteer> searchByCity(String city){
+        return volunteerRepository
+                .findByCityContainingIgnoreCase(city);
+    }
+
+    public List<Volunteer> searchBySkill(String skill){
+        return volunteerRepository
+                .findBySkillsContainingIgnoreCase(skill);
     }
 
     public long getActiveVolunteers() {

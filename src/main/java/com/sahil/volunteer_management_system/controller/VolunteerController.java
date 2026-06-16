@@ -1,5 +1,7 @@
 package com.sahil.volunteer_management_system.controller;
 
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -81,11 +83,23 @@ public class VolunteerController {
     @GetMapping("/search")
     public String searchVolunteer(
             @RequestParam String keyword,
+            @RequestParam String searchType,
             Model model) {
 
+                List<Volunteer> volunteers;
+                switch(searchType){
+                    case "city":
+                        volunteers=volunteerService.searchByCity(keyword);
+                        break;
+                    case "skill":
+                        volunteers=volunteerService.searchBySkill(keyword);
+                        break;
+                    default:
+                    volunteers = volunteerService.searchByName(keyword);
+                }
         model.addAttribute(
                 "volunteers",
-                volunteerService.searchVolunteer(keyword));
+                volunteers);
 
         return "volunteers";
     }

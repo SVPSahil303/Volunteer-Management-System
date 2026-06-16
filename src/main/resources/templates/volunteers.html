@@ -99,23 +99,47 @@
 
     </table>
 
-    <form action="/volunteers/search"
+    <form th:action="@{/volunteers/search}"
         method="get"
-        class="row mb-3">
+        class="row g-2">
 
-        <div class="col-md-4">
+        <div class="col-md-3">
+
+            <select class="form-select"
+                    name="searchType">
+
+                <option value="name">
+                    Name
+                </option>
+
+                <option value="city">
+                    City
+                </option>
+
+                <option value="skill">
+                    Skill
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="col-md-6">
 
             <input type="text"
                 name="keyword"
                 class="form-control"
-                placeholder="Search Volunteer">
+                placeholder="Enter Search Keyword">
 
         </div>
 
-        <div class="col-md-2">
+        <div class="col-md-3">
 
-            <button class="btn btn-primary">
+            <button
+                    class="btn btn-primary">
+
                 Search
+
             </button>
 
         </div>
